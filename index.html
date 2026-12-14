@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Шағатай тілінің жұрнақтары</title>
+<meta name="claude:search" content="Шағатай тіліндегі сөз түрлендіруші жұрнақтарды үйрететін қазақша интерактивті сайт. Теория, жұрнақтар каталогы, сөз құрастырғыш, мәтін мысалдары және үш ойын-тест бар. Шығыс миниатюрасының қою күрең, алтын және жасыл түстерімен безендірілген. Chagatay suffixes grammar lesson, quiz, word builder.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Noto+Serif+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6ee,#1b1015);--ink:light-dark(#34192a,#f3e9e4);--soft:light-dark(#6a5261,#c3aeb5);
+--mint:light-dark(#d3dfcb,#26302a);--card:light-dark(#fff,#2c1b23);--line:light-dark(#34192a33,#f3e9e433);
+--gold:light-dark(#dcb253,#4b3817);--red:light-dark(#b93a26,#ff9078);--plum:#34192a;
+--head:'Noto Serif Display','Noto Serif',Georgia,serif;--ar:'Noto Naskh Arabic','Traditional Arabic',serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:68px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Noto Sans',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(44px,6vw,88px) max(16px,calc((100vw - 1200px)/2),4vw)}
+h1,h2,h3{font-family:var(--head);line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,64px)}h2{font-size:clamp(32px,4vw,48px);margin-bottom:16px}h3{font-size:25px}
+p{margin:0 0 14px;max-width:66ch}.lead{font-size:18px;color:var(--soft);margin-bottom:30px}
+i{color:var(--red);font-weight:600}
+[lang=ar]{font-family:var(--ar);direction:rtl;unicode-bidi:isolate;font-size:1.25em;line-height:1.5}
+button,input,.btn{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{display:inline-block;border:0;background:#f0c463;color:#34192a;font-weight:700;padding:14px 26px;border-radius:6px;text-decoration:none}
+.btn:hover{background:#ffd985}
+
+nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#f7ece2;display:flex;overflow-x:auto;padding:0 max(8px,calc((100vw - 1200px)/2 - 14px));scrollbar-width:none}
+nav a{flex:none;color:inherit;text-decoration:none;padding:14px;font-size:15px;border-bottom:3px solid transparent}
+nav a:hover{color:#f0c463}nav a[aria-current]{border-color:#f0c463;color:#f0c463}
+
+header{background:var(--plum);color:#f9efe6;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);min-height:min(640px,calc(100vh - 52px))}
+header>div{padding:clamp(32px,5vw,72px) clamp(16px,4vw,64px) clamp(32px,5vw,72px) max(16px,calc((100vw - 1200px)/2),4vw);align-self:center}
+header p{color:#e4d0cd;font-size:18px;margin:22px 0 30px;max-width:46ch}
+header img{width:100%;height:100%;object-fit:cover;object-position:58% 60%;display:block}
+header [lang=ar]{font-size:clamp(30px,3.6vw,46px);color:#f0c463;display:block;text-align:left;line-height:1.5;margin-bottom:8px}
+
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+.def{border-top:4px solid var(--ink);padding-top:16px}
+.def ul{margin:0;padding-left:20px}.def li{margin:5px 0}
+.cmp{margin:44px 0 0;display:grid;gap:10px}
+.cmp>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr) minmax(0,1fr);gap:10px;align-items:stretch;text-align:center}
+.cmp span{padding:14px 10px;border-radius:6px;background:var(--mint);display:grid;align-content:center}
+.cmp b{font-size:21px}.cmp small{font-size:15px}.cmp .r{background:var(--plum);color:#fff}
+.cmp .h span{background:none;padding:0 4px;font-weight:600;font-size:15px}
+.order{margin-top:56px}
+.chain{display:flex;flex-wrap:wrap;gap:4px;margin:18px 0}
+.pc{background:var(--plum);color:#fff;border-radius:6px;padding:12px clamp(12px,2vw,24px);text-align:center;font-size:clamp(22px,3.4vw,38px);font-weight:600;line-height:1.25;flex:0 1 auto}
+.pc small{display:block;font-size:14px;font-weight:400;line-height:1.35;margin-top:4px}
+.pl{background:#2a5d8c}.ps{background:#b0402b}.cs{background:#1b6862}
+.sch{margin:24px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 32px}
+.sch li{border-top:1px solid var(--line);padding:14px 0}.sch em{display:block;color:var(--red)}.sch small{font-size:15px;color:var(--soft)}
+
+.mint{background:var(--mint)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.tools input{flex:1 1 220px;min-height:46px;border:1px solid var(--ink);background:var(--card);border-radius:6px;padding:0 14px;font-size:16px}
+.chip{border:1px solid var(--ink);background:none;border-radius:6px;padding:8px 14px;font-size:16px}
+.chip:hover{background:var(--card)}.chip[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+.sfx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:12px clamp(20px,4vw,56px);border-top:1px solid var(--ink);padding:24px 0}
+.sfx .f{font-size:21px;font-weight:700;color:var(--red);margin:6px 0 2px;line-height:1.35}
+.sfx p{font-size:16px;margin:8px 0 0}.sfx .k{color:var(--soft);font-size:15px}
+.ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px;align-content:start}
+.ex div{background:var(--card);border-radius:6px;padding:10px 14px;display:grid;grid-template-columns:1fr auto;gap:0 8px;align-items:center}
+.ex b{font-weight:600}.ex small{font-size:15px;color:var(--soft);grid-column:1/-1}
+.ex [lang=ar]{font-size:21px}
+
+.gold{background:var(--gold)}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+fieldset{border:0;margin:0 0 20px;padding:0}legend{font-weight:700;padding:0;margin-bottom:8px}
+fieldset div{display:flex;flex-wrap:wrap;gap:6px}
+.gold .chip{padding:6px 12px}
+.out{background:var(--card);border-radius:10px;padding:clamp(18px,3vw,34px);}.side{position:sticky;top:76px;display:grid;gap:10px}#why{padding-block:20px}
+.out .ar{font-size:clamp(40px,6vw,64px);display:block;text-align:center;line-height:1.6}
+.out .chain{justify-content:center}
+.mean{font-family:var(--head);font-size:30px;text-align:center;max-width:none;margin:6px 0 0}
+.out ul{margin:0;padding-left:20px;font-size:16px}.out li{margin:6px 0}
+.tag{font-size:15px;border-top:1px solid var(--line);padding-top:12px;margin:14px 0 0;color:var(--soft)}
+
+.txt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px)}
+.txt article{border-top:1px solid var(--ink);padding:20px 0 26px}
+.txt .a{font-size:24px;display:block;line-height:1.75}
+.txt .t{font-style:italic;font-size:17px;margin:6px 0}.txt .m{margin-bottom:10px}
+.txt .g{font-size:15px;color:var(--soft);margin:0}.txt .g b{color:var(--red)}
+.txt h3{grid-column:1/-1;margin:26px 0 14px}
+
+.game{background:var(--plum);color:#f9efe6}
+.game .lead{color:#dcc6c9}
+.game .chip{border-color:#f9efe677;min-height:48px}.game .chip:hover{background:#ffffff1c}
+.game .chip[aria-pressed=true]{background:#f0c463;color:#34192a;border-color:#f0c463}
+.q{background:#4a2a3c;border-radius:10px;padding:clamp(18px,4vw,44px);min-height:420px}
+.bar{display:flex;justify-content:space-between;font-size:15px;margin-bottom:8px}
+.track{height:8px;background:#34192a;border-radius:4px;margin-bottom:28px}.track div{height:100%;background:#f0c463;border-radius:4px}
+.ask{font-family:var(--head);font-size:clamp(23px,3vw,32px);line-height:1.25;max-width:none}
+.sub{color:#e4d0cd}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px 0}
+.opts button{border:2px solid #f9efe655;background:none;border-radius:8px;padding:14px;font-size:18px;min-height:60px}
+.opts button:hover:enabled{border-color:#f0c463}
+button:disabled{cursor:default}
+.ok{background:#bfe0b4!important;color:#20331a!important;border-color:#bfe0b4!important}
+.no{background:#ffb3a1!important;color:#4d140a!important;border-color:#ffb3a1!important}
+.let{display:flex;flex-wrap:wrap;gap:5px;margin:22px 0}
+.let button{border:0;background:#f9efe6;color:#34192a;border-radius:6px;min-width:44px;padding:8px 10px;font-size:28px;font-weight:600}
+.let button:hover:enabled{background:#f0c463}
+.fb{min-height:54px;font-size:17px}
+.res{font:700 clamp(60px,10vw,110px)/1 var(--head);color:#f0c463}
+.q .btn{margin-top:6px}
+footer{background:#241019;color:#dcc6c9;font-size:15px}footer.band{padding-block:34px}footer p{margin:0 0 6px;max-width:none}
+
+@media(max-width:760px){
+header{grid-template-columns:minmax(0,1fr);min-height:0}header img{order:-1;height:min(46vh,330px)}
+.two,.lab,.txt,.sfx{grid-template-columns:minmax(0,1fr)}.side{display:contents}#out{order:-1;position:sticky;top:56px;z-index:2;padding:8px 12px 12px;box-shadow:0 6px 18px #34192a55}#out .ar{font-size:32px}#out .chain{margin:4px 0;flex-wrap:nowrap}#out .pc{font-size:20px;padding:6px 10px}#out .pc small{font-size:13px}#out .mean{font-size:24px;margin:0}
+.cmp b{font-size:18px}}
+@media(max-width:420px){.cmp>div{gap:5px}.cmp span{padding:12px 4px}.cmp b{font-size:16px}.cmp small{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Бөлімдер"><a href="#home">Басты бет</a><a href="#theory">Теория</a><a href="#catalog">Жұрнақтар каталогы</a><a href="#builder">Сөз құрастыру</a><a href="#texts">Мәтіндер</a><a href="#game">Ойын және тест</a></nav>
+
+<header id="home">
+<div><span lang="ar">چغتای تیلی</span>
+<h1>Шағатай тіліндегі сөз түрлендіруші жұрнақтар</h1>
+<p>Әбілғазы мен Әлішер Науаи жазған тілде сөз қалай түрленген? Көптік, тәуелдік, септік және қатыстық жалғауларын мысалмен үйреніп, өзіңіз сөз құрастырып көріңіз.</p>
+<a class="btn" href="#theory">Үйренуді бастау</a></div>
+<img src="miniature.jpg" alt="Ортағасырлық қолжазба миниатюрасы: алтын аспан аясында тұрған сәлделі кісілер мен таяққа сүйенген адам">
+</header>
+
+<main>
+<section class="band" id="theory">
+<h2>Сөз түрлендіруші жұрнақ дегеніміз не?</h2>
+<p class="lead">Ол сөздің мағынасын өзгертпейді, тек формасын түрлендіріп, сөйлемдегі басқа сөздермен байланыстырады. Қазақ грамматикасында мұндай қосымшалар «жалғау» деп аталады, сондықтан сайтта екі атау да кездеседі.</p>
+<div class="two">
+<div class="def"><h3>Сөз түрлендіруші</h3><ul><li>Жаңа сөз жасамайды: <i>yol</i> ‘жол’, <i>yol+lar</i> ‘жолдар’</li><li>Санды, иесін, септігін көрсетеді</li><li>Сөздің соңына таман жалғанады</li><li>Есім сөздердің көбіне жалғана береді</li></ul></div>
+<div class="def"><h3>Сөзжасамдық</h3><ul><li>Жаңа мағыналы сөз жасайды: <i>yol+daş</i> ‘жолдас’</li><li>Сөз табын өзгерте алады: <i>söz</i> зат есім, <i>söz+le-</i> етістік</li><li>Түбірге бірінші болып жалғанады</li><li>Белгілі бір сөздерге ғана жалғанады</li></ul></div>
+</div>
+<div class="cmp" id="cmp"></div>
+
+<div class="order"><h3>Жалғаулар рет-ретімен қосылады</h3>
+<div class="chain"><div class="pc">etek<small>түбір</small></div><div class="pc ps">+i<small>3-жақ тәуелдік</small></div><div class="pc cs">+ne<small>барыс септік</small></div></div>
+<p>‘етегіне’. Әуелі көптік, одан кейін тәуелдік, соңынан септік жалғауы келеді. Науаиде де солай: <i>firāḳ+ıŋ+dın</i> ‘айрылығыңнан’.</p></div>
+
+<div class="two" style="margin-top:40px">
+<div class="def"><h3>Үндестік</h3><p style="margin-top:10px">Жекеше 3-жақ пен көпше 3-жақтан басқа жағдайларда тәуелдік жалғауы көбіне езулік-еріндік үндестікке бағынбайды.</p></div>
+<div class="def"><h3>Көмекші дауысты</h3><p style="margin-top:10px">Дауыстыдан кейін жалғау тікелей қосылады: <i>ata+m</i> <span lang="ar">آتام</span>. Дауыссыздан кейін арасына көмекші дауысты енеді: <i>baş+ım</i> <span lang="ar">باشیم</span>.</p></div>
+</div>
+<h3 style="margin-top:56px">Шағатай тілін зерттеген ғалымдар</h3>
+<ul class="sch" id="sch"></ul>
+</section>
+
+<section class="band mint" id="catalog">
+<h2>Жұрнақтар каталогы</h2>
+<p class="lead">Жұрнақтар қызметіне қарай төрт топқа бөлінген. Топты таңдаңыз немесе сөзді, аудармасын, жалғауды іздеңіз.</p>
+<div class="tools"><input id="find" type="search" placeholder="Іздеу: жол, baş, +lar" aria-label="Каталогтан іздеу"><span id="groups" style="display:contents"></span></div>
+<div id="list" aria-live="polite"></div>
+</section>
+
+<section class="band gold" id="builder">
+<h2>Сөз құрастыру</h2>
+<p class="lead" style="color:inherit">Түбірді таңдап, оған көптік, тәуелдік және септік жалғауын қосыңыз. Жалғаудың дұрыс нұсқасы өзі таңдалады.</p>
+<div class="lab"><div id="pick"></div><div class="side"><div class="out" id="out" aria-live="polite"></div><div class="out" id="why"></div></div></div>
+</section>
+
+<section class="band" id="texts">
+<h2>Мәтіндегі мысалдар</h2>
+<p class="lead">Нақты мәтінде бір сөзде бірнеше жалғау қатар келе береді.</p>
+<div class="txt" id="txt"></div>
+</section>
+
+<section class="band game" id="game">
+<h2>Ойын және тест</h2>
+<p class="lead">Үш ойынның бірін таңдаңыз. Әр ойында сегіз сұрақ бар.</p>
+<div class="tools" id="modes"></div>
+<div class="q" id="q"></div>
+</section>
+</main>
+<footer class="band"><p>Орындаған: Тұрғанбай Сезім, Джуматай Алихан. Әл-Фараби атындағы Қазақ ұлттық университеті.</p><p>«Шежіре-и тәракиме» транскрипциясы мен беттері Z. Kargı Ölmez басылымы бойынша (1996).</p></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const ar=s=>s?`<span lang="ar">${s}</span>`:'';
+const P=s=>s.split(';').map(x=>x.trim().split('|'));
+
+/* ---------- теория ---------- */
+$('#cmp').innerHTML='<div class="h"><span>Сөз түрлендіруші</span><span>Түбір</span><span>Сөзжасамдық</span></div>'+
+[['yol+lar','жолдар','yol','жол','yol+daş','жолдас'],['söz+ge','сөзге','söz','сөз','söz+le-','сөйлеу'],['baş+ım','басым','baş','бас','baş+la-','бастау']]
+.map(r=>`<div><span><b>${r[0]}</b><small>${r[1]}</small></span><span class="r"><b>${r[2]}</b><small>${r[3]}</small></span><span><b>${r[4]}</b><small>${r[5]}</small></span></div>`).join('');
+$('#sch').innerHTML=[
+['А.Н. Кононов','«Родословная туркмен» (1958)','«Шежіре-и тәракименің» сыни мәтіні мен аудармасы'],
+['Z. Kargı Ölmez','«Şecere-i Terākime» (1996)','Транскрипциялы мәтін, грамматика, сөздік'],
+['J. Eckmann','«Chagatay Manual» (1966)','Шағатай тілінің грамматикасы'],
+['А.М. Щербак','«Грамматика староузбекского языка» (1962)','Морфологиялық жүйесі'],
+['Э. Фазылов','«Староузбекский язык» (1966–1971)','Хорезм ескерткіштерінің тілі'],
+['A. Bodrogligeti','«A Grammar of Chagatay» (2001)','Шағатай тілінің толық грамматикасы'],
+['З. Шадқам, Ү.Т. Қыдырбаева','«Шағатай тіліне кіріспе»','Қазақ тіліндегі оқу құралы'],
+['Қ.К. Кенжалин, Д.А. Балтабай','«Шежіре-и теракиме» тілі (2023–2024)','Дыбыстық өзгерістер мен лексика']
+].map(s=>`<li><b>${s[0]}</b><em>${s[1]}</em><small>${s[2]}</small></li>`).join('');
+
+/* ---------- каталог ---------- */
+const CAT=[
+{g:'Көптік',n:'Көптік жалғауы',k:'Заттың көп екенін білдіреді',f:'+lar / +ler',a:'لار / لر',r:'Есім сөздерді көпше түрге қояды. Араб тіліндегі көптік формаларына да жалғана береді: ekābir+ler, selātin+ler.',
+e:'ayaḳ+lar|آیاقلار|аяқтар;ḳuş+lar|قوشلار|құстар;köŋül+ler|کونکللر|көңілдер;kün+ler|کونلر|күндер;yamġur+lar|یامغورلار|жаңбырлар;yol+lar|یوللار|жолдар;ekābir+ler|اکابرلر|ересектер;selātin+ler|سلاطینلر|сұлтандар'},
+{g:'Тәуелдік',n:'Жекеше 1-жақ',k:'Менің',f:'+m, +ım/+im, +um/+üm',a:'م / یم / وم',r:'Дауыстыдан кейін +m, дауыссыздан кейін көмекші дауыстымен.',e:'ata+m|آتام|әкем;baş+ım|باشیم|басым;köz+üm|کوزوم|көзім;ḳuş+um|قوشوم|құсым'},
+{g:'Тәуелдік',n:'Жекеше 2-жақ',k:'Сенің',f:'+ŋ, +ıŋ/+iŋ, +uŋ/+üŋ',a:'نگ / ینگ / ونگ',r:'ŋ дыбысы қазақша «ң» сияқты айтылады.',e:'ata+ŋ|آتانگ|әкең;ayaḳ+ıŋ|آیاقینگ|аяғың;til+iŋ|تیلینگ|тілің;köz+üŋ|کوزونگ|көзің'},
+{g:'Тәуелдік',n:'Жекеше 3-жақ',k:'Оның',f:'+ı/+i, +sı/+si',a:'ی / سی',r:'Дауыссыздан кейін +ı/+i, дауыстыдан кейін +sı/+si.',e:'ata+sı|آتاسی|әкесі;at+ı|آتی|есімі;baş+ı|باشی|басы;eser+i|اثری|шығармасы'},
+{g:'Тәуелдік',n:'Көпше 1-жақ',k:'Біздің',f:'+mız/+miz, +ımız/+imiz, +umuz/+ümüz',a:'میز / یمیز / ومیز',r:'Жекеше 1-жақтағыдай дауыссыздан кейін көмекші дауысты енеді.',e:'ata+mız|آتامیز|әкеміз;baş+ımız|باشیمیز|басымыз;mülk+ümüz|ملکومیز|мүлкіміз'},
+{g:'Тәуелдік',n:'Көпше 2-жақ',k:'Сіздің, сендердің',f:'+ŋız/+ŋiz, +ıŋız/+iŋiz, +uŋuz/+üŋüz',a:'نگیز / ینگیز / ونگوز',r:'Қазақ тіліндегі -ңыз/-ңіз жалғауына сәйкес келеді.',e:'ata+ŋız|آتانگیز|әкеңіз;baş+ıŋız|باشینگیز|басыңыз;uluġ+uŋuz|اولوغونگوز|үлкендігіңіз'},
+{g:'Тәуелдік',n:'Көпше 3-жақ',k:'Олардың',f:'+ları/+leri',a:'لاری / لری',r:'Көне түркіден бері өзгермеген.',e:'at+ları|آتلاری|есімдері;burun+ları|بورونلاری|мұрындары;til+leri|تیللری|тілдері'},
+{g:'Септік',n:'Атау септік',k:'Кім? Не?',f:'жалғаусыз',a:'',r:'Бұл септіктің жалғауы жоқ. Кей зерттеулерде оны «белгісіздік септігі» деп те атайды.',e:''},
+{g:'Септік',n:'Ілік септік',k:'Кімнің? Ненің?',f:'+nıŋ/+niŋ, +nuŋ/+nüŋ, +nı/+ni',a:'نینگ · نی',r:'Езулік-еріндік үндестікке жалпы бағынбайды. Өлеңдерде жиі түсіп қалады.',e:'barça+nıŋ|بارچانینگ|барлығының;ḳuş+nıŋ|قوشنینگ|құстың;aġaları+nı|آغالارینی|ағаларының'},
+{g:'Септік',n:'Табыс септік',k:'Кімді? Нені?',f:'+nı/+ni, +n',a:'نی · ن',r:'Көбіне +nı/+ni. 3-жақ тәуелдік жалғауынан кейін +n түрінде келеді.',e:'kişi+ni|کیشینی|адамды;at+ı+n|آتین|есімін;til+i+ni|تیلینی|тілін'},
+{g:'Септік',n:'Барыс септік',k:'Кімге? Неге?',f:'+ġa/+ge, +ḳa/+ke, +a/+e, +na/+ne',a:'غه / گه · قه / که',r:'Дауыстыдан кейін +ġa/+ge, дауыссыздан кейін кейде +ḳa/+ke. b мен d дыбыстарынан кейін де +ḳa/+ke кездеседі. Үшінші жақтан кейін +na/+ne болады. Өлеңде тәуелдіктен кейін +a/+e де келеді: kirpik+ler+iŋ+e.',e:'ata+ġa|آتاغه|әкеге;kişi+ge|کیشیگه|адамға;dünyā+ġa|دنیاغه|әлемге;cān+ġa|جانغه|жанға;söz+ge|سوزگه|сөзге;at+ḳa|آتقه|атқа;ulus+ḳa|اولوسقه|халыққа;başım+ġa|باشیمغه|басыма;evlād+ı+ġa|اولادیغه|баласына;kirpik+ler+iŋ+e|کیرپیکلرینگه|кірпіктеріңе'},
+{g:'Септік',n:'Жатыс септік',k:'Кімде? Неде? Қайда?',f:'+da/+de, кейде +ta/+te',a:'دا / ده · تا / ته',r:'Негізінен +da/+de. Кейбір мысалдарда қатаң +ta/+te варианты бар.',e:'yer+de|یرده|жерде;yol+ı+da|یولیدا|жолында;ayaḳ+ta|آیاقتا|аяқта;ḳış+ta|قیشتا|қыста;iç+in+de+ki|ایچینده‌کی|ішіндегі'},
+{g:'Септік',n:'Шығыс септік',k:'Кімнен? Неден? Қайдан?',f:'+dın/+din, кейде +tın/+tin',a:'دین · تین',r:'Негізгі формасы +dın/+din. Кейбір мәтіндерде сирек болса да +dan/+den кездеседі: kudret+i+den (Шейбани хан жинағы).',e:'kème+din|کیمه‌دین|кемеден;yol+dın|یولدین|жолдан;èşik+tin|ایشیکتین|есіктен;yıraḳ+tın|ییراقتین|алыстан;kudret+i+den|قدرتیدن|құдіретінен'},
+{g:'Септік',n:'Көмектес септік',k:'Кіммен? Немен?',f:'+n, +ın/+in, +un/+ün, +la/+le',a:'ن · ین · لا / له',r:'Дауыстыдан кейін +n, дауыссыздан кейін байланыстырушы дауысты арқылы жалғанады. Сирек +la/+le де кездеседі.',e:'barı+sı+n|باریسین|барлығымен;til+i+n|تیلین|тілімен;kündüz+in|کوندوزین|күндіз;taŋ+la|تانگلا|таңертең'},
+{g:'Септік',n:'Теңдік септік (экватив)',k:'Кімдей? Недей? Қалай?',f:'+ça/+çe',a:'چا / چه',r:'Теңеу, ұқсату мағынасын береді.',e:'bar+ça|بارچه|барлығы, бәрі;mèŋ+çe|منگچه|меніңше;özge+çe|اوزگه‌چه|басқаша;mūr+ça|مورچه|құмырсқадай;yumurtası+ça|یومورتاسیچه|жұмыртқасындай'},
+{g:'Септік',n:'Бағыттаушы септік',k:'Қайда қарай?',f:'+ra/+re, +ġarı/+geri, +ḳarı/+keri',a:'را / ره · غاری / گری',r:'Қимылдың бағытын көрсетеді.',e:'iç+keri|ایچکری|ішке қарай;iç+re|ایچره|ішке қарай;il+geri|ایلگری|ілгері;soŋ+ra|سونگره|кейін;taş+ḳarı|تاشقاری|тысқары;yoḳ+ḳarı|یوققاری|жоғары'},
+{g:'Қатыстық',n:'Қатыстық жалғауы',k:'Қайдағы? Қашанғы?',f:'+ġı/+gi, +ḳı/+ki',a:'غی / گی · قی / کی',r:'Сөзге қатыстылық мағынасын үстеп, оны анықтауыш етеді. Бір түбір екі түрлі формамен де келе береді: taş+ġı / taş+ḳı.',e:'evvel+ġi|اولغی|алдыңғы, бұрынғы;evvel+ki|اولکی|алдыңғы;burun+ġı|بورونغی|бұрынғы;oza+ḳı|اوزاقی|алдыңғы;taş+ġı|تاشغی|сырттағы;taş+ḳı|تاشقی|сырттағы'}
+].map(c=>({...c,e:c.e?P(c.e):[]}));
+const fold=s=>s.toLowerCase().replace(/ı/g,'i').replace(/ŋ/g,'n').normalize('NFD').replace(/[̀-ͯ]/g,m=>m==='̆'?m:'').normalize('NFC');
+let grp='Барлығы';
+const chips=(a,cur,id)=>a.map(([v,t])=>`<button class="chip" type="button" data-${id}="${v}" aria-pressed="${v===cur}">${t}</button>`).join('');
+function cat(){
+ $('#groups').innerHTML=chips(['Барлығы','Көптік','Тәуелдік','Септік','Қатыстық'].map(x=>[x,x]),grp,'g');
+ const q=fold($('#find').value.trim());
+ const L=CAT.filter(c=>(grp==='Барлығы'||c.g===grp)).map(c=>{
+  if(!q||fold(c.n+' '+c.f+' '+c.k).includes(q))return c;
+  const e=c.e.filter(x=>fold(x[0]+' '+x[0].replace(/\+/g,'')+' '+x[2]).includes(q)||x[1].includes(q));
+  return e.length?{...c,e}:null}).filter(Boolean);
+ $('#list').innerHTML=L.map(c=>`<article class="sfx"><div><h3>${c.n}</h3><div class="f">${c.f}</div>${ar(c.a)}<p class="k">${c.k}</p><p>${c.r}</p></div><div class="ex">${c.e.map(x=>`<div><b>${x[0]}</b>${ar(x[1])}<small>${x[2]}</small></div>`).join('')||'<p>Түбір сөз сол қалпында тұрады: <i>ata</i> ‘әке’, <i>yol</i> ‘жол’.</p>'}</div></article>`).join('')||'<p>Ештеңе табылмады. Басқа сөз жазып көріңіз немесе «Барлығы» тобын таңдаңыз.</p>';
+}
+$('#groups').onclick=e=>{const b=e.target.closest('button');if(b){grp=b.dataset.g;cat();$(`[data-g="${grp}"]`).focus()}};
+$('#find').oninput=cat;cat();
+
+/* ---------- сөз құрастыру ---------- */
+// түбір, араб жазуы, қазақша, жіңішке ме, ерін дауысты ма, қазақшасы жіңішке ме
+const ROOT=[['ata','آتا','әке',0,0,1],['kişi','کیشی','адам',1,0,0],['baş','باش','бас',0,0,0],['köz','کوز','көз',1,1,1],['til','تیل','тіл',1,0,1],['ḳuş','قوش','құс',0,1,0],['yol','یول','жол',0,1,0],['ayaḳ','آیاق','аяқ',0,0,0],['köŋül','کونکل','көңіл',1,1,1],['söz','سوز','сөз',1,1,1],['kün','کون','күн',1,1,1]];
+const NUM=[['','Жекеше'],['pl','Көпше']];
+const POS=[['','Тәуелсіз'],['1','менің'],['2','сенің'],['3','оның'],['4','біздің'],['5','сіздің'],['6','олардың']];
+const CASE=[['','Атау'],['gen','Ілік'],['acc','Табыс'],['dat','Барыс'],['loc','Жатыс'],['abl','Шығыс'],['ins','Көмектес'],['equ','Теңдік']];
+const V=/[aeıioöuüаәеоөұүыі]$/,VL=/[pçtkḳsşfḫкқпстшщфх]$/,NAS=/[мнң]$/;
+function chag(r,n,p,c){
+ const [w,a,,fr,rd]=r,h=(b,f)=>fr?f:b,out=[{t:w,a,k:'',l:'түбір'}],why=[];
+ let last=w,round=rd;
+ const add=(t,a,k,l)=>{out.push({t:'+'+t,a,k,l});last=t};
+ const plur=n||p==='6';
+ if(plur){add(h('lar','ler'),h('لار','لر'),'pl','көптік');round=0;why.push(`Түбірдің дауыстысы ${h('жуан','жіңішке')}, сондықтан +${h('lar','ler')}.`)}
+ if(p){const q=p==='6'?'3':p,v=V.test(last),y=round?h('u','ü'):h('ı','i'),ya=round?'و':'ی';
+  if(!v&&q!=='3'&&w==='köŋül'&&!plur){out[0].t='köŋl';why.push('Дауыстыдан басталатын жалғаудың алдында köŋül сөзінің екінші дауыстысы түсіп қалады: köŋl+.')}
+  const lab=POS[+q][1]+' (тәуелдік)';
+  if(q==='3')v?add(h('sı','si'),'سی','ps',lab):add(h('ı','i'),'ی','ps',lab);
+  else{const i=round?h('u','ü'):h('ı','i'),m={1:['m','م'],2:['ŋ','نگ'],4:['m'+(v?h('ı','i'):y)+'z','میز'],5:['ŋ'+(v?h('ı','i'):y)+'z',round&&!v?'نگوز':'نگیز']}[q];
+   add((v?'':i)+m[0],(v?'':ya)+m[1],'ps',lab)}
+  if(q==='3')why.push(v?'Дауыстыдан кейін 3-жақ +sı/+si болады.':'Дауыссыздан кейін 3-жақ +ı/+i болады.');
+  else why.push(v?'Дауыстыдан кейін тәуелдік жалғауы тікелей қосылады.':'Дауыссыздан кейін көмекші дауысты енеді.');
+  if(p==='6')out[out.length-1].l='олардың (тәуелдік)';
+  if(q!=='3')round=0}
+ if(c){const th=p==='3'||p==='6',v=V.test(last),x=VL.test(last),lab=CASE.find(z=>z[0]===c)[1].toLowerCase()+' септік';
+  const S={gen:()=>w==='köŋül'&&!p&&!plur?['nüŋ','نینگ','Науаи мәтінінде көңül сөзіне +nüŋ жалғанған.'.replace('көңül','köŋül')]:[h('nıŋ','niŋ'),'نینگ','Ілік жалғауы езулік-еріндік үндестікке жалпы бағынбайды.'],
+  acc:()=>th?['n','ن','3-жақ тәуелдіктен кейін табыс септігі +n болады.']:[h('nı','ni'),'نی','Табыс септігінің негізгі формасы +nı/+ni.'],
+  dat:()=>th?[h('na','ne'),'نه','3-жақ тәуелдіктен кейін барыс септігі +na/+ne болады.']:x?[h('ḳa','ke'),h('قه','که'),'Қатаң дауыссыздан кейін +ḳa/+ke алынды, бірақ +ġa/+ge де кездеседі.']:[h('ġa','ge'),h('غه','گه'),'Дауысты мен ұяң не үнді дыбыстан кейін +ġa/+ge.'],
+  loc:()=>x?[h('ta','te'),h('تا','ته'),'Қатаң дауыссыздан кейін +ta/+te варианты алынды, негізгі формасы +da/+de.']:[h('da','de'),h('دا','ده'),'Жатыс септігінің негізгі формасы +da/+de.'],
+  abl:()=>x?[h('tın','tin'),'تین','Қатаң дауыссыздан кейін +tın/+tin варианты алынды, негізгі формасы +dın/+din.']:[h('dın','din'),'دین','Шығыс септігінің негізгі формасы +dın/+din.'],
+  ins:()=>v?['n','ن','Дауыстыдан кейін көмектес септігі +n болады.']:[(round?h('un','ün'):h('ın','in')),round?'ون':'ین','Дауыссыздан кейін байланыстырушы дауысты қосылады.'],
+  equ:()=>[h('ça','çe'),'چه','Теңдік септігі ұқсату мағынасын береді.']}[c]();
+  add(S[0],S[1],'cs',lab);why.push(S[2])}
+ return{out,why}}
+function kaz(r,n,p,c){
+ let s=r[2];const f=r[5],h=(b,q)=>f?q:b,ty=()=>V.test(s)?'v':VL.test(s)?'x':NAS.test(s)?'n':/[зж]$/.test(s)?'z':'r';
+ if(n||p==='6'){const t=ty();s+=(t==='v'?'л':t==='x'?'т':'д')+h('ар','ер')}
+ const q=p==='6'?'3':p;
+ if(q){const v=V.test(s);if(!v)s=s.replace(/қ$/,'ғ');const i=h('ы','і');
+  s+=q==='3'?(v?'с':'')+i:(v?'':i)+{1:'м',2:'ң',4:'м'+i+'з',5:'ң'+i+'з'}[q]}
+ if(c){const t=ty(),th=q==='3',d=t==='x'?'т':'д';
+  s+={gen:()=>(t==='v'||t==='n'?'н':d)+h('ың','ің'),acc:()=>th?'н':(t==='v'?'н':d)+h('ы','і'),
+  dat:()=>th?h('на','не'):q==='1'||q==='2'?h('а','е'):t==='x'?h('қа','ке'):h('ға','ге'),
+  loc:()=>(th?'н':'')+d+h('а','е'),abl:()=>(th||t==='n'?'н':d)+h('ан','ен'),
+  ins:()=>(t==='x'?'п':t==='z'?'б':'м')+'ен',equ:()=>(th?'н':'')+d+h('ай','ей')}[c]()}
+ return s}
+const known=new Set(CAT.flatMap(c=>c.e.map(x=>x[0].replace(/\+/g,''))).concat(['köŋülnüŋ','köŋlüŋge']));
+const st={r:'baş',n:'',p:'1',c:'dat'};
+function build(){
+ const fs=(t,k,a)=>`<fieldset><legend>${t}</legend><div>${chips(a,st[k],k)}</div></fieldset>`;
+ $('#pick').innerHTML=fs('Түбір','r',ROOT.map(r=>[r[0],`<b>${r[0]}</b> ${r[2]}`]))+fs('Саны','n',NUM)+fs('Тәуелдік','p',POS)+fs('Септік','c',CASE);
+ const r=ROOT.find(x=>x[0]===st.r),{out,why}=chag(r,st.n,st.p,st.c),w=out.map(o=>o.t).join('');
+ const att=known.has(w.replace(/\+/g,''));
+ $('#out').innerHTML=`<span lang="ar" class="ar">${out.map(o=>o.a).join('')}</span><div class="chain">${out.map(o=>`<div class="pc ${o.k}">${o.t}<small>${o.l}</small></div>`).join('')}</div><p class="mean">‘${kaz(r,st.n,st.p,st.c)}’</p>`;$('#why').innerHTML=`${why.length?`<ul>${why.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p>Түбірге жалғау қосыңыз.</p>'}<p class="tag">${!why.length?'Бұл түбір сөз.':att?'Бұл форма каталогтағы немесе мәтіндегі мысалдарда кездеседі.':'Бұл форма ережеге сүйеніп құрастырылған, мәтіндік мысалы келтірілмеген.'}</p>`}
+$('#pick').onclick=e=>{const b=e.target.closest('button');if(!b)return;const[k,v]=Object.entries(b.dataset)[0];st[k]=v;build();$(`#pick [data-${k}="${v}"]`).focus()};
+build();
+
+/* ---------- мәтіндер ---------- */
+const TX=[
+['Әбілғазы, «Шежіре-и тәракиме»',[
+['آنلار کیلیپ اوغوز خاننینگ ایتاکینه ایکی قوللاری بیرله محکم یاپیشدیلار','Anlar kelip Oġuz ḫannıŋ etekine ikki ḳolları birle muḥkem yapışdılar.','Олар келіп, Оғыз ханның етегіне екі қолдарымен мықтап жабысты.','an+lar|көптік;ḫan+nıŋ|ілік;etek+i+ne|тәуелдік + барыс;ḳol+ları|көпше 3-жақ','129-бет'],
+['توپراقدین بیر کیشینینگ صورتین یاسانگلار','…torpaḳdın bir kişiniŋ ṣūratın yasaŋlar.','…топырақтан бір кісінің суретін (бейнесін) жасаңдар.','torpaḳ+dın|шығыс;kişi+niŋ|ілік;ṣūrat+ı+n|тәуелдік + табыс','112-бет'],
+['خاننینگ اوغلی بولدی تیپ سیوینچی تیلادیلر','Ḫannıŋ oġlı boldı, tip sivinçi tilediler.','Ханның ұлы туды деп, сүйінші сұрады.','ḫan+nıŋ|ілік;oġl+ı|жекеше 3-жақ тәуелдік','172-бет'],
+['بیر نیچه وقتدین سونگ قرا خانغه آیتدیلار','Bir neçe vaḳtdın soŋ Ḳara Ḫanġa ayttılar.','Біраз уақыттан соң Қара ханға айтты.','vaḳt+dın|шығыс;Ḳara Ḫan+ġa|барыс','125-бет'],
+['کیرمککه ایو یوق بیر چیریک آغاچ ایچینده اوغلان توغوردی','Kirmekke iv yoḳ, bir çirik aġaç içinde oġlan tuġurdı.','Кіретін үй жоқ еді, бір шірік ағаштың ішінде ұл тапты.','kirmek+ke|барыс;iç+i+n+de|тәуелдік + жатыс','131-бет'],
+['خوارزمده اولتورغانلاری هم بیزنینگ کیلوریمیزنی ایشیتیپ','Ḫārezmde olturġanları hem bizniŋ kelürimizni işitip…','Хорезмде отырғандары да біздің келетінімізді естіп…','Ḫārezm+de|жатыс;biz+niŋ|ілік;kelür+imiz+ni|тәуелдік + табыс','108-бет']]],
+['Әлішер Науаи, «Хазайин ул-маани»',[
+['قرا کوزوم کیلو مردملیغ ایمدی فن قیلغیل<br>کوزوم قراسیغه مردم کیبی وطن قیلغیل','Ḳarā közüm, kelü mardumluġ emdi fan ḳılġıl,<br>Közüm ḳarāsıġa mardum kibi vaṭan ḳılġıl.','Қара көзім, кел, енді адамгершілікті өнер ет, көзімнің қарасына қарашықтай мекен ет.','köz+üm|1-жақ тәуелдік;ḳarā+sı+ġa|3-жақ тәуелдік + барыс',''],
+['زاهد کونکلنینگ خلوتین مطلوب غیریدین آریت<br>سن سیر قیلسانگ قیل کیرک کونکلونگگه بولسا انزوا','Zāhid, köŋülnüŋ ḫalvatın maṭlūb ġayrıdın arıt,<br>Sen seyr ḳılsaŋ ḳıl, kerek köŋlüŋge bolsa inzivā.','Зәһид, көңілдің оңашасын сүйіктіден өзгеден тазарт; сайр етсең ет, бірақ көңіліңде оңашалық болсын.','köŋül+nüŋ|ілік;ḫalvat+ı+n|табыс;ġayr+ı+dın|шығыс;köŋl+üŋ+ge|2-жақ тәуелдік + барыс',''],
+['ای یوزونگ گلبرگیغه آشفته و حیران صبا<br>تلبه‌لاردیک گلشن کویونگده سرگردان صبا','Ey yüzüŋ gulbargıġa āşufta-u ḥayrān ṣabā,<br>Telbalardek gulşan-i köyüŋde sargardān ṣabā.','Әй, жүзіңнің гүл жапырағына ғашық әрі таңырқаған самал, көшеңнің гүлзарында есуастардай сандалған самал.','yüz+üŋ|2-жақ тәуелдік;gulbarg+ı+ġa|тәуелдік + барыс;telba+lar|көптік;köy+üŋ+de|тәуелдік + жатыс',''],
+['زهر فراقینگدین قایو عاشق کی بولدی تلخکام<br>نوش وصالینگ ییتمسه عیسی انگا تاپماس دوا','Zahr-i firāḳıŋdın ḳayu ʿāşıḳ ki boldı talḫkām,<br>Nūş-i viṣālıŋ yetmese, ʿĪsā aŋa tapmas devā.','Айрылығыңның уынан аузы ащыға толған ғашыққа қауышуыңның шәрбаты жетпесе, Иса да оған ем таппас.','firāḳ+ıŋ+dın|2-жақ тәуелдік + шығыс;viṣāl+ıŋ|2-жақ тәуелдік;aŋa|барыс (ol есімдігі)','']]]];
+$('#txt').innerHTML=TX.map(([h,l])=>`<h3>${h}</h3>`+l.map(t=>`<article><span lang="ar" class="a">${t[0]}</span><p class="t">${t[1]}</p><p class="m">‘${t[2]}’</p><p class="g">${P(t[3]).map(x=>`<b>${x[0]}</b> ${x[1]}`).concat(t[4]||[]).join(', ')}</p></article>`).join('')).join('');
+
+/* ---------- ойын ---------- */
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+// бірінші нұсқа әрқашан дұрыс, көрсетерде араластырылады
+const QZ=[
+['Шағатай тілінде неше септік бар?',['9','7','6','8'],'Қазақ тіліндегі жеті септікке теңдік пен бағыттаушы қосылады.'],
+['‘есіктен’ деген сөз қайсысы?',['èşik+tin','èşik+te','èşik+ke','èşik+niŋ'],'+tin шығыс септігінің жалғауы.'],
+['‘қыста’ деген сөз қайсысы?',['ḳış+ta','ḳış+tın','ḳış+nıŋ','ḳış+lar'],'+ta жатыс септігінің қатаң варианты.'],
+['Қай сөзде сөзжасамдық жұрнақ бар?',['yol+daş','yol+lar','yol+dın','yol+ı+da'],'yoldaş ‘жолдас’ жаңа мағыналы сөз, қалғандары yol сөзінің формалары.'],
+['köz+üŋ сөзінің аудармасы қандай?',['көзің','көзім','көзі','көзіміз'],'+üŋ жекеше 2-жақ тәуелдік жалғауы.'],
+['etek+i+ne сөзіндегі +ne қай септік?',['Барыс','Табыс','Жатыс','Ілік'],'3-жақ тәуелдіктен кейін барыс септігі +na/+ne болады.'],
+['Теңдік септігінің жалғауы қайсы?',['+ça/+çe','+ra/+re','+da/+de','+la/+le'],'Мысалы, mūr+ça ‘құмырсқадай’.'],
+['baş+ım сөзінде ı дыбысы неге қосылған?',['Түбір дауыссызға біткендіктен','Көптікті білдіру үшін','Септікті білдіру үшін','Түбір дауыстыға біткендіктен'],'Бұл көмекші дауысты. Дауыстыдан кейін ол керек емес: ata+m.'],
+['Көне түркіден бері өзгермеген тәуелдік жалғауы қайсы?',['+ları/+leri','+mız/+miz','+ŋız/+ŋiz','+sı/+si'],'Бұл көпше 3-жақтың жалғауы.'],
+['Шығыс септігінің негізгі формасы қайсы?',['+dın/+din','+dan/+den','+da/+de','+nıŋ/+niŋ'],'+dan/+den сирек кездеседі.'],
+['Қай сөзде қатыстық жалғауы бар?',['burun+ġı','burun+ları','burun+nı','burun+dın'],'burunġı ‘бұрынғы’ анықтауыш қызметін атқарады.'],
+['Қай септіктің жалғауы жоқ?',['Атау','Ілік','Табыс','Бағыттаушы'],'Атау септігінде сөз түбір қалпында тұрады.'],
+['at+ı+n ‘есімін’ сөзіндегі +n қай септік?',['Табыс','Жатыс','Ілік','Шығыс'],'3-жақтан кейін табыс жалғауы +nı емес, +n түрінде келеді.'],
+['ekābir+ler формасының ерекшелігі неде?',['Арабша көпше түрге тағы көптік жалғанған','Көптік жалғауы түсіп қалған','Екі септік қатар келген','Тәуелдік жалғауы бар'],'ekābir араб тілінде өзі көпше түрде тұр.'],
+['Бағыттаушы септіктегі сөз қайсысы?',['yoḳ+ḳarı','yol+lar','yer+de','söz+ge'],'yoḳḳarı ‘жоғары’ қимылдың бағытын көрсетеді.']];
+const FILL=[
+['Anlar kelip Oġuz ḫan___ etekine…','Олар келіп, Оғыз ханның етегіне…',['nıŋ','dın','ġa','da'],'Кімнің? Ілік септігі.'],
+['…torpaḳ___ bir kişiniŋ ṣūratın yasaŋlar.','…топырақтан бір кісінің суретін жасаңдар.',['dın','nıŋ','lar','ḳa'],'Неден? Шығыс септігі.'],
+['Bir neçe vaḳtdın soŋ Ḳara Ḫan___ ayttılar.','Біраз уақыттан соң Қара ханға айтты.',['ġa','nıŋ','da','ım'],'Кімге? Барыс септігі.'],
+['…bir çirik aġaç içi+n___ oġlan tuġurdı.','…бір шірік ағаштың ішінде ұл тапты.',['de','din','niŋ','ler'],'Қайда? Жатыс септігі.'],
+['Ḫārezm___ olturġanları…','Хорезмде отырғандары…',['de','ge','din','ni'],'Қайда? Жатыс септігі.'],
+['…hem biz___ kelürimizni işitip…','…да біздің келетінімізді естіп…',['niŋ','ge','de','din'],'Кімнің? Ілік септігі.'],
+['Ḳarā köz___, kelü…','Қара көзім, кел…',['üm','üŋ','i','ler'],'Менің көзім: жекеше 1-жақ тәуелдік.'],
+['Zāhid, köŋül___ ḫalvatın…','Зәһид, көңілдің оңашасын…',['nüŋ','ge','din','ler'],'Ненің? Ілік септігі.'],
+['…kerek köŋlüŋ___ bolsa inzivā.','…бірақ көңіліңде оңашалық болсын.',['ge','niŋ','ni','ler'],'Түпнұсқада барыс септігі тұр, қазақшасы жатыспен аударылған.'],
+['Ey yüz___ gulbargıġa…','Әй, жүзіңнің гүл жапырағына…',['üŋ','üm','i','ümüz'],'Сенің жүзің: жекеше 2-жақ тәуелдік.'],
+['Zahr-i firāḳıŋ___ …','Айрылығыңның уынан…',['dın','ġa','nı','lar'],'Түпнұсқадағы firāḳ+ıŋ+dın сөзі шығыс септігінде тұр.'],
+['Ḫannıŋ oġl___ boldı…','Ханның ұлы туды…',['ı','um','uŋ','lar'],'Оның ұлы: жекеше 3-жақ тәуелдік.']];
+const FIND=CAT.flatMap(c=>c.e.filter(x=>x[0].split('+').length===2&&x[0]!=='başım+ġa').map(x=>[...x,c.n]));
+const MODES=[['find','Жұрнақты тап'],['quiz','Дұрыс нұсқаны таңда'],['fill','Сөзді толықтыр']];
+let g;
+const best=(m,v)=>{try{const k='shagatai-best-'+m,o=+localStorage.getItem(k)||0;if(v>o)localStorage.setItem(k,v);return Math.max(o,v||0)}catch{return v||0}};
+function start(m){g={m,i:0,s:0,done:false,qs:mix({find:FIND,quiz:QZ,fill:FILL}[m]).slice(0,8)};
+ $('#modes').innerHTML=chips(MODES,m,'m');show()}
+function show(){
+ const {m,i,s,qs}=g,q=qs[i];g.done=false;
+ if(!q){const b=best(m,s);$('#q').innerHTML=`<div class="res">${s} / 8</div><p class="ask">${s===8?'Бәрі дұрыс!':s>5?'Жақсы нәтиже.':'Каталогты қайталап, тағы байқап көріңіз.'}</p><p class="sub">Осы ойындағы ең жақсы нәтижеңіз: ${b}.</p><button class="btn" id="again" type="button">Қайта ойнау</button>`;$('#again').onclick=()=>start(m);$('#again').focus();return}
+ let h=`<div class="bar"><span>${i+1}-сұрақ, барлығы 8</span><span>Ұпай: <b id="sc">${s}</b></span></div><div class="track"><div style="width:${i/8*100}%"></div></div>`;
+ if(m==='find'){const w=[...q[0].replace('+','')];
+  h+=`<p class="ask">Жұрнақ қай әріптен басталады?</p><p class="sub">${ar(q[1])} ‘${q[2]}’. Жұрнақтың бірінші әрпін басыңыз.</p><div class="let">${w.map((l,n)=>`<button type="button" data-i="${n}">${l}</button>`).join('')}</div>`}
+ else{const o=mix((m==='quiz'?q[1]:q[2]));
+  h+=(m==='quiz'?`<p class="ask">${q[0]}</p>`:`<p class="ask">${q[0].replace('+','').replace('___','<u id="gap">&emsp;&emsp;</u>')}</p><p class="sub">‘${q[1]}’</p>`)+`<div class="opts">${o.map(x=>`<button type="button" data-o="${x}">${m==='fill'?'+':''}${x}</button>`).join('')}</div>`}
+ $('#q').innerHTML=h+'<div class="fb" id="fb" role="status"></div><button class="btn" id="next" type="button" hidden>Келесі</button>';
+ $('#next').onclick=()=>{g.i++;show()}}
+$('#q').onclick=e=>{const b=e.target.closest('.opts button,.let button');if(!b||g.done)return;g.done=true;
+ const q=g.qs[g.i];let ok,msg;
+ const all=[...document.querySelectorAll('.opts button,.let button')];all.forEach(x=>x.disabled=true);
+ if(g.m==='find'){const at=[...q[0].split('+')[0]].length;ok=+b.dataset.i===at;all.forEach((x,n)=>{if(n>=at)x.classList.add('ok')});msg=`${q[0]}. ${q[3]}.`}
+ else{const r=g.m==='quiz'?q[1][0]:q[2][0];ok=b.dataset.o===r;all.find(x=>x.dataset.o===r).classList.add('ok');msg=g.m==='quiz'?q[2]:q[3];if(g.m==='fill')$('#gap').textContent=r}
+ if(ok)g.s++;else b.classList.add('no');
+ $('#sc').textContent=g.s;$('#fb').innerHTML=`<b>${ok?'Дұрыс.':'Қате.'}</b> ${msg}`;
+ const n=$('#next');n.hidden=false;n.textContent=g.i===7?'Нәтижені көру':'Келесі';n.focus({preventScroll:true})};
+$('#modes').onclick=e=>{const b=e.target.closest('button');if(b){start(b.dataset.m);$(`[data-m="${b.dataset.m}"]`).focus()}};
+start('find');
+
+/* ---------- мәзір ---------- */
+const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>$(a.getAttribute('href')));
+const mark=()=>{let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)k=i});
+ links.forEach((a,i)=>{if(i===k){if(!a.hasAttribute('aria-current')){a.setAttribute('aria-current','true');const n=a.parentNode;n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2}}else a.removeAttribute('aria-current')})};
+addEventListener('scroll',mark,{passive:true});mark();
+}
+</script>
+</body>
+</html>
